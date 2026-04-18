@@ -1,0 +1,6 @@
+{"dashboard":{"title":"Batch Service","uid":"batch-red","refresh":"10s","time":{"from":"now-15m","to":"now"},"panels":[
+{"title":"Heap","type":"timeseries","gridPos":{"h":8,"w":12,"x":0,"y":0},"targets":[{"expr":"jvm_memory_used_bytes{application=\"batch-service\",area=\"heap\"}/1024/1024","legendFormat":"used MB"},{"expr":"jvm_memory_max_bytes{application=\"batch-service\",area=\"heap\"}/1024/1024","legendFormat":"max MB"}],"datasource":"Prometheus"},
+{"title":"GC","type":"timeseries","gridPos":{"h":8,"w":12,"x":12,"y":0},"targets":[{"expr":"rate(jvm_gc_pause_seconds_sum{application=\"batch-service\"}[1m])","legendFormat":"{{action}} {{cause}}"}],"datasource":"Prometheus"},
+{"title":"HikariCP","type":"timeseries","gridPos":{"h":8,"w":12,"x":0,"y":8},"targets":[{"expr":"hikaricp_connections_active{application=\"batch-service\"}","legendFormat":"active"},{"expr":"hikaricp_connections_idle{application=\"batch-service\"}","legendFormat":"idle"}],"datasource":"Prometheus"},
+{"title":"Latency","type":"timeseries","gridPos":{"h":8,"w":12,"x":12,"y":8},"targets":[{"expr":"histogram_quantile(0.99, sum(rate(http_server_requests_seconds_bucket{application=\"batch-service\"}[1m])) by (le))","legendFormat":"p99"}],"datasource":"Prometheus"}
+]}}
