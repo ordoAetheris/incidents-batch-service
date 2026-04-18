@@ -30,3 +30,6 @@ logging:
   level:
     root: INFO
     com.incidents: DEBUG
+  tomcat:
+    threads:
+      max: 10
